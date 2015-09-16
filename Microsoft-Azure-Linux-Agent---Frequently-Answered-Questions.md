@@ -22,8 +22,3 @@ submit it [here](https://github.com/Azure/WALinuxAgent/issues).
 ##How does "waagent –deprovision" work?
 
    **Answer**: the `-deprovision` option will clean the setting Azure Linux Agent did during provision included stopping waagent service, deleting all SSH host key pairs, deleting Cached DHCP leases, deleting Nameserver configuration in `/etc/resolv.conf`. And any config changes after provision will not be deleted or resumed during `deprovision`.
-
-##Revision History
-
-Revision 0.2 2015-9-16 Revised by: yuezh Update: Update format
-Revision 0.1 2015-6-10 Revised by: SuperScottz   Update: Drafted this version and added some questions.
