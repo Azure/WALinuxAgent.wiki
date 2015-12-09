@@ -92,6 +92,7 @@ In CentOS, sysV is used and it doesn't support auto restart. You could create a 
     0 * * * * <path-to-your-script>/waagent-autorestart.sh
     ```
 The above crontab job will check waagent process every hour. If it is not running, script will restart it.
+[Back to top](#Contents)
 
 ## <a name="ubuntu_module_not_found">Ubuntu 15.10: No module named azurelinuxagent.agent</a>
 
@@ -100,4 +101,4 @@ In Ubuntu15.10, waagent is installed with python3. However the default python in
 ```
 $python3 /usr/sbin/waagent <options>
 ```
-
+[Back to top](#Contents)
