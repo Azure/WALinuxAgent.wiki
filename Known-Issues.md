@@ -8,7 +8,7 @@
 If rare case, Linux agent may encounter unhandled error and exit accidently. There are several ways to mitigate this. In future version, we will implement self-restart in agent itself. Till then, you could use the following method to mitigate this.
 
 ### Ubuntu 12.04, 14.04, 14.10
-In those distros, upstart is used and it supports auto restart. You could add "respwan" to ```/etc/init/walinuxagent```
+In those distros, upstart is used and it supports auto restart. You could replace file ```/etc/init/walinuxagent``` with following content.
 ```
 description "Windows Azure Linux agent"
 author "Ben Howard <ben.howard@canonical.com>"
