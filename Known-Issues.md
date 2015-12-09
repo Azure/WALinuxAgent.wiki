@@ -8,7 +8,7 @@
 If rare case, Linux agent may encounter unhandled error and exit accidently. There are several ways to mitigate this. In future version, we will implement self-restart in agent itself. Till then, you could use the following method to mitigate this.
 
 ### Ubuntu 12.04, 14.04, 14.10
-In those distros, upstart is used and it support auto restart. You could add respwan to ```/etc/init/walinuxagent```
+In those distros, upstart is used and it supports auto restart. You could add "respwan" to ```/etc/init/walinuxagent```
 ```
 description "Windows Azure Linux agent"
 author "Ben Howard <ben.howard@canonical.com>"
@@ -57,36 +57,40 @@ end script
 exec /usr/sbin/waagent -daemon
 
 ```
-Thanks @alager for providing this mitigation.
+Thanks @alager for providing this [mitigation](https://github.com/Azure/WALinuxAgent/issues/95#issuecomment-161104358).
 
 ### CentOS
 In CentOS, sysV is used and it doesn't support auto restart. You could create a crontab job to do auto restart.
 
-Create a script file ```waagent-autorestart.sh```
-```
-#!/bin/sh
+1. Create a script file ```waagent-autorestart.sh```
 
-ps -ef | grep "python /usr/sbin/waagent -daemon" | grep -v grep > /dev/null
+    ```
+    #!/bin/sh
 
-if [ $? != 0 ]
-then
-        /etc/init.d/waagent restart > /dev/null
-fi
-```
+    ps -ef | grep "python /usr/sbin/waagent -daemon" | grep -v grep > /dev/null
 
-Change file mode to 500.
-```
-$chmod 500 waagent-autorestart.sh
-```
-Create a crontab job under root privilege.
-```
-sudo crontab -e
-```
+    if [ $? != 0 ]
+    then
+            /etc/init.d/waagent restart > /dev/null
+    fi
+    ```
 
-In the crontab editor, input the following line, replace the path and save.
-```
-0 * * * * <path-to-your-script>/waagent-autorestart.sh
-```
+1. Change file mode to 500.
+
+    ```
+    $chmod 500 waagent-autorestart.sh
+    ```
+2. Create a crontab job under root privilege.
+
+    ```
+    sudo crontab -e
+    ```
+
+3. In the crontab editor, input the following line, replace the path and save.
+
+    ```
+    0 * * * * <path-to-your-script>/waagent-autorestart.sh
+    ```
 The above crontab job will check waagent process every hour. If it is not running, script will restart it.
 
 ## <a name="ubuntu_module_not_found">Ubuntu 15.10: No module named azurelinuxagent.agent</a>
