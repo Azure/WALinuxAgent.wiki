@@ -1,4 +1,4 @@
-## Content
+## Contents
 [Mitigate agent crash](#mitigate_agent_crash)
 
 [Ubuntu 15.10: No module named azurelinuxagent.agent](#ubuntu_module_not_found)
