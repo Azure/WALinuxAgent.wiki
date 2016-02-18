@@ -3,6 +3,7 @@
 
 [Ubuntu 15.10: No module named azurelinuxagent.agent](#ubuntu_module_not_found)
 
+[Ubuntu: "apt-get install ubuntu-desktop" uninstalls waagent](#ubuntu_desktop)
 
 ## <a name="mitigate_agent_crash">Mitigate agent crash</a>
 If rare case, Linux agent may encounter unhandled error and exit accidently. There are several ways to mitigate this. In future version, we will implement auto-restart in agent itself. Till then, you could use the following method to mitigate this.
@@ -103,3 +104,17 @@ In Ubuntu15.10, waagent is installed with python3. However the default python in
 $python3 /usr/sbin/waagent <options>
 ```
 [Back to top](#contents)
+
+## <a name="ubuntu_desktop">Ubuntu: apt-get install ubuntu-desktop uninstalls waagent</a>
+
+If customers want to install the desktop in the Ubuntu Azure VM,  "apt-get install ubuntu-desktop" will uninstall waagent.
+
+The workaround:
+Create a file called “/etc/apt/preferences.d/network-manager” with the following contents:
+```
+Package: network-manager
+Pin: origin ""
+Pin-Priority: -1
+```
+Now `apt-get install gnome-desktop` will work fine and won't remove walinuxagent.
+
