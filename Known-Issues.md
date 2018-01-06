@@ -1,120 +1,26 @@
-## <a name="contents">Contents</a>
-[Mitigate agent crash](#mitigate_agent_crash)
+List of known issues:
 
-[Ubuntu 15.10: No module named azurelinuxagent.agent](#ubuntu_module_not_found)
+<!-- TOC -->
 
-[Ubuntu: "apt-get install ubuntu-desktop" uninstalls waagent](#ubuntu_desktop)
+- [2.2.19 - [ProtocolError] /var/lib/waagent/GoalState.1.xml is missing](#2219---protocolerror-varlibwaagentgoalstate1xml-is-missing)
 
-## <a name="mitigate_agent_crash">Mitigate agent crash</a>
-If rare case, Linux agent may encounter unhandled error and exit accidently. There are several ways to mitigate this. In future version, we will implement auto-restart in agent itself. Till then, you could use the following method to mitigate this.
+<!-- /TOC -->
 
-### Ubuntu 12.04, 14.04, 14.10
-In those distros, upstart is used and it supports auto restart. You could replace file ```/etc/init/walinuxagent``` with following content.
-```
-description "Windows Azure Linux agent"
-author "Ben Howard <ben.howard@canonical.com>"
-#modified by Aaron Lager <aaron.lager@gmail.com> to add respawning with time delay
+### 2.2.19 - [ProtocolError] /var/lib/waagent/GoalState.1.xml is missing
 
-start on runlevel [2345]
-stop on runlevel [!2345]
+WireServer may reset the incarnation to an arbitrary value. The guest agent does not consider the incarnation value when determining the list of files to purge periodically. The purge process looks at the latest files as determined by an integer value. If the incarnation is reset, the agent must use the incarnation when considering the values to purge, but it does not. This the bug that causes this behavior.
 
-#respawn if died of unnatrual cuases
-#try 10 times within 100 seconds, then give up
-respawn
-respawn limit 10 100
+The agent continually executes the following cycle.
 
-#this little bit, slows down the respawinging process
-env SLEEP_TIME=1
-post-stop script
-    goal=`initctl status $UPSTART_JOB | awk '{print $2}' | cut -d '/' -f 1`
-    if [ $goal != "stop" ]; then
-        sleep $SLEEP_TIME
-        NEW_SLEEP_TIME=`expr 2 * $SLEEP_TIME`
-        if [ $NEW_SLEEP_TIME -ge 60 ]; then
-            NEW_SLEEP_TIME=60
-        fi
-        initctl set-env SLEEP_TIME=$NEW_SLEEP_TIME
-    fi
-end script
+Determine the latest incarnation from WireServer, and save it.
+Purge the last 50 old files based on the highest integer value associated with the file name. (For example, GoalState.11.xml, has integer value 11.) If the value is reset to 1, and the latest integer value is 51, then 1 will be deleted by the purge process.
 
+This cycle will repeat over and over again every three seconds.
 
-pre-start script
+It is sufficient to delete all of the files that would be purged to stop this behavior. The files on disk are simply a cache, and good for debugging. They are not needed by the agent. The list of files to be deleted under /var/lib/waagent match the following glob:
 
-    [ -r /etc/default/walinuxagent ] && . /etc/default/walinuxagent
+    *.[0-9]*.xml
 
-    if [ "$WALINUXAGENT_ENABLED" != "1" ]; then
-        stop ; exit 0
-    fi
+To mitigate this issue run the following:
 
-    if [ ! -x /usr/sbin/waagent ]; then
-        stop ; exit 0
-    fi
-
-    #Load the udf module
-    modprobe -b udf
-
-end script
-
-exec /usr/sbin/waagent -daemon
-
-```
-Thanks @alager for providing this [mitigation](https://github.com/Azure/WALinuxAgent/issues/95#issuecomment-161104358).
-
-### CentOS
-In CentOS, sysV is used and it doesn't support auto restart. You could create a crontab job to do auto restart.
-
-1. Create a script file ```waagent-autorestart.sh```
-
-    ```
-    #!/bin/sh
-
-    ps -ef | grep "python /usr/sbin/waagent -daemon" | grep -v grep > /dev/null
-
-    if [ $? != 0 ]
-    then
-            /etc/init.d/waagent restart > /dev/null
-    fi
-    ```
-
-1. Change file mode to 500.
-
-    ```
-    $chmod 500 waagent-autorestart.sh
-    ```
-2. Create a crontab job under root privilege.
-
-    ```
-    sudo crontab -e
-    ```
-
-3. In the crontab editor, input the following line, replace the path and save.
-
-    ```
-    0 * * * * <path-to-your-script>/waagent-autorestart.sh
-    ```
-The above crontab job will check waagent process every hour. If it is not running, script will restart it.
-
-[Back to top](#contents)
-
-## <a name="ubuntu_module_not_found">Ubuntu 15.10: No module named azurelinuxagent.agent</a>
-
-In Ubuntu15.10, waagent is installed with python3. However the default python interpreter is still python2. Currently we have the following workaround.
- 
-```
-$python3 /usr/sbin/waagent <options>
-```
-[Back to top](#contents)
-
-## <a name="ubuntu_desktop">Ubuntu: apt-get install ubuntu-desktop uninstalls waagent</a>
-
-If customers want to install the desktop in the Ubuntu Azure VM,  "apt-get install ubuntu-desktop" will uninstall waagent.
-
-The workaround:
-Create a file called “/etc/apt/preferences.d/network-manager” with the following contents:
-```
-Package: network-manager
-Pin: origin ""
-Pin-Priority: -1
-```
-Now `apt-get install gnome-desktop` will work fine and won't remove walinuxagent.
-
+    sudo rm -f /var/lib/waagent/*.[0-9]*.xml
