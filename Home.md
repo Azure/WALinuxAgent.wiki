@@ -1,1 +1,1 @@
-Welcome to the WALinuxAgent wiki!
+Welcome to the WALinuxAgent wiki, please see the sidebar for known issues.
