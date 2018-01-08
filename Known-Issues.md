@@ -24,3 +24,5 @@ It is sufficient to delete all of the files that would be purged to stop this be
 To mitigate this issue run the following:
 
     sudo rm -f /var/lib/waagent/*.[0-9]*.xml
+
+Also note that this issue will self-mitigate when a new goal-state is sent to the VM. This can be done by installing or updating an extension, data disks, or tags. This self-mitigation is temporary, until the agent process restarts. 
