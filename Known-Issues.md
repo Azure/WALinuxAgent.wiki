@@ -21,12 +21,14 @@ It is sufficient to delete all of the files that would be purged to stop this be
 
     *.[0-9]*.xml
 
-To mitigate this issue run the following command:
+To mitigate this issue, run the following command:
 
     sudo rm -f /var/lib/waagent/*.[0-9]*.xml
 
-Then restart the agent. Usually this command is similar to `sudo service walinuxagent restart`, but it depends on the Linux distribution.
+To run this mitigation via an extension:
 
-Also note that this issue may self-mitigate when a new goal-state is sent to the VM. This can be done by installing or updating an extension, adding/removing data disks, etc.
+    az vm extension set --resource-group rgName --vm-name vmName --name CustomScript --publisher  Microsoft.Azure.Extensions --version 2.0 --settings '{"commandToExecute": "rm -f /var/lib/waagent/*.[0-9]*.xml"}'
+
+Then restart the agent; usually this command is similar to `sudo service walinuxagent restart`, but it depends on the Linux distribution. Also note that this issue may self-mitigate when a new goal-state is sent to the VM. This can be done by installing or updating an extension, adding/removing data disks, etc.
 
 These self-mitigations should be considered temporary. Until the hotfix rolls out to the VM region, the condition may re-occur when the agent restarts, requiring the same mitigation.
