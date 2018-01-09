@@ -21,9 +21,11 @@ It is sufficient to delete all of the files that would be purged to stop this be
 
     *.[0-9]*.xml
 
-To mitigate this issue run the following:
+To mitigate this issue run the following command:
 
     sudo rm -f /var/lib/waagent/*.[0-9]*.xml
+
+Then restart the agent. Usually this command is similar to `sudo service walinuxagent restart`, but it depends on the Linux distribution.
 
 Also note that this issue may self-mitigate when a new goal-state is sent to the VM. This can be done by installing or updating an extension, adding/removing data disks, etc.
 
