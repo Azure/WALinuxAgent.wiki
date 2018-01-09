@@ -26,4 +26,5 @@ To mitigate this issue run the following:
     sudo rm -f /var/lib/waagent/*.[0-9]*.xml
 
 Also note that this issue may self-mitigate when a new goal-state is sent to the VM. This can be done by installing or updating an extension, data disks, or tags.
+
 These self-mitigations should be considered temporary. Until the hotfix rolls out to the VM region, the condition may re-occur, requiring the same mitigation.
