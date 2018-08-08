@@ -3,7 +3,7 @@ List of known issues:
 <!-- TOC -->
 
 - [2.2.19 - [ProtocolError] /var/lib/waagent/GoalState.1.xml is missing](#2219---protocolerror-varlibwaagentgoalstate1xml-is-missing)
-- [2.2.21, .22, .23 - [ExtensionError] Downgrade not allowed or Downgrade is not allowed. Skipping install and enable](#2221-22-23---extensionerror-downgrade-not-allowed-or-downgrade-is-not-allowed-skipping-install-and-enable)
+- [2.2.21-23 - [ExtensionError] Downgrade not allowed or Downgrade is not allowed. Skipping install and enable](#2221-22-23---extensionerror-downgrade-not-allowed-or-downgrade-is-not-allowed-skipping-install-and-enable)
 
 
 <!-- /TOC -->
