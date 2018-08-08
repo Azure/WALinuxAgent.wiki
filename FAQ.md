@@ -1,3 +1,11 @@
+List of frequently asked questions:
+
+<!-- TOC -->
+
+- [What does `Goal state agent` mean in `waagent --version` output](#What-does-Goal-state-agent-mean-in-waagent---version-output)
+
+<!-- /TOC -->
+
 ### What does `Goal state agent` mean in `waagent --version` output?
 
 The command `waagent -version` displays output similar to the
