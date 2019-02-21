@@ -3,7 +3,7 @@ List of frequently asked questions:
 <!-- TOC -->
 
 - [What does "goal state agent" mean in "waagent version" output?](#what-does-goal-state-agent-mean-in-waagent---version-output)
-- [How to remove WALinuxAgent from Machine?](#How-to-remove-agent-from-the-box?)
+- [How to remove WALinuxAgent from Machine?](#how-to-remove-agent-from-the-box)
 
 <!-- /TOC -->
 
