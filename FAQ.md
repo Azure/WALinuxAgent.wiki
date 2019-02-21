@@ -87,6 +87,8 @@ more about keeping your agent up to date.
 
 Depending on the distro - You'll need to stop the agent service.
 
+```
 systemctl stop walinuxagent # Or service walinuxagent stop
 waagent -deprovision -force
 rm -rf /var/lib/waagent
+```
