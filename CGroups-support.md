@@ -9,7 +9,7 @@ Starting with version 2.2.32, WALinuxAgent allows enforcing a limit for cpu and 
 - for the agent itself, the limits are 10% of a single core and 15% total memory, with a minimum of 256mb and maximum of 512mb
 - for extensions, the limit is 40% of a single core, and 15% total memory, with a minimum of 256mb
 
-Enforcing resource limits is still an experimental feature and is disabled by default. If you would like to try this feature, you can opt-in by updating the following config in `/etc/waagent.conf`:
+Enforcing resource limits is still an experimental feature and is disabled by default. If you would like to try this feature, you can opt-in by updating the following setting in `/etc/waagent.conf`:
 
 `CGroups.EnforceLimits=y`
 
