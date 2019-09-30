@@ -83,12 +83,14 @@ more about keeping your agent up to date.
 [Configuration]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#configuration
 [Update]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/update-linux-agent
 
-### How to remove agent from the box?
+### How to remove the agent?
+**Please note:** this is an unsupported scenario.
 
-Depending on the distro - You'll need to stop the agent service.
+If you really need to remove the agent, you will need to stop the service first and then use the appropriate package manager to uninstall the service.
 
+Example for Ubuntu:
 ```
-systemctl stop walinuxagent # Or service walinuxagent stop
-waagent -deprovision -force
+systemctl stop walinuxagent
+sudo apt-get remove walinuxagent
 rm -rf /var/lib/waagent
 ```
