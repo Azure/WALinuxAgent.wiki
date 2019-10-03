@@ -26,7 +26,12 @@ If a virtual machine image contains WALinuxAgent 2.2.32 or higher, it is possibl
   },
 ```
 
-Note that in this scenario, the agent usually runs as a system-managed service which restarts after process exit. In order to prevent endless agent restarts, the process will sleep indefinitely after provisioning is complete. After this happens you can stop/disable/remove the agent service as you see fit.
+Note that in this scenario, the agent usually runs as a system-managed service which restarts after process exit. In order to prevent endless agent restarts, the process will sleep indefinitely after provisioning is complete. To stop the agent and then remove it on Ubuntu, run:
+```
+systemctl stop walinuxagent
+sudo apt-get remove walinuxagent
+```
+Please note that we advise against removing the agent. This will result in failure to run extensions, reflected as provisioning timeout on the Azure portal. The agent’s status on the portal will also be shown as “Not Ready” and the VM name will be shown as "(not available)".
 
 #### Existing virtual machines
 
