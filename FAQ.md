@@ -3,7 +3,6 @@ List of frequently asked questions:
 <!-- TOC -->
 
 - [What does "goal state agent" mean in "waagent version" output?](#what-does-goal-state-agent-mean-in-waagent---version-output)
-- [How to remove WALinuxAgent from Machine?](#how-to-remove-agent-from-the-box)
 
 <!-- /TOC -->
 
@@ -82,15 +81,3 @@ more about keeping your agent up to date.
 
 [Configuration]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#configuration
 [Update]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/update-linux-agent
-
-### How to remove the agent?
-**Please note:** this is an unsupported scenario.
-
-If you really need to remove the agent, you will need to stop the service first and then use the appropriate package manager to uninstall the service.
-
-Example for Ubuntu:
-```
-systemctl stop walinuxagent
-sudo apt-get remove walinuxagent
-rm -rf /var/lib/waagent
-```
