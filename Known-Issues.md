@@ -86,7 +86,9 @@ The root cause of this issue is that during deprovision of the original VM, the 
 
 As mentioned before, this error message is benign and does not mean anything is wrong with the WALinuxAgent at all, but if it bothers the customers some temporary mitigations that can be applied are - 
 - Reboot the VM 
-- During deprovision of your VM, manually delete the unit files from the VM by executing these commands - 
+- If restarting the VM is not an option, restart the service - 
+`systemctl restart waagent-network-setup.service` or `systemctl restart walinuxagent-network-setup.service` based on the distro.
+- (Preventive measure) During deprovision of your VM, manually delete the unit files from the VM by executing these commands - 
 ```sh
 rm -rf /usr/lib/systemd/system/wa*agent-network-setup.service*
 rm -rf /lib/systemd/system/wa*agent-network-setup.service*
