@@ -113,7 +113,7 @@ _AutoUpdate.UpdateToLatestVersion:_
 If set to 'n', it will not update to the latest version but will not roll back to the version shipped with the image.
 Introduced to address the need for users who want to control updates and stay on their current version until they choose to update.
 
-Example, `waagent --version` see our [FAQ](https://github.com/Azure/WALinuxAgent/wiki/FAQ/_edit#what-does-goal-state-agent-mean-in-waagent---version-output) for more information on agent version.
+Example, `waagent --version` see our [FAQ](https://github.com/Azure/WALinuxAgent/wiki/FAQ#what-does-goal-state-agent-mean-in-waagent---version-output) for more information on agent version.
 ```shell
 WALinuxAgent-2.2.53 running on ubuntu 18.04
 Python: 3.8.2
