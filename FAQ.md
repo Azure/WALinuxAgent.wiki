@@ -106,7 +106,7 @@ The version shipped with the image is managed by distro owners, and we do not ha
 Both flags are intended to control the auto-update for the Extension Handler, but there is a crucial difference in behavior:
 
 _AutoUpdate.Enabled:_<br/>
-If set to 'n', it will roll back to the version shipped with the image. This behavior has been historically implemented and changing it may disrupt users accustomed to this process. The flag is retained for legacy purposes. If the version shipped with the image is below 2.10.0.8, this flag will be used for the first agent update. Once the agent is updated to version 2.10.0.8 or higher, the new flag, AutoUpdate.UpdateToLatestVersion, takes effect.
+If set to 'n', it will roll back to the version shipped with the image. The flag is retained for legacy purposes. If the version shipped with the image is below 2.10.0.8, this flag will be used for the first agent update. Once the agent is updated to version 2.10.0.8 or higher, the new flag, AutoUpdate.UpdateToLatestVersion, takes effect.
 
 _AutoUpdate.UpdateToLatestVersion:_<br/>
 If set to 'n', it will not update to the latest version but will not roll back to the version shipped with the image.
