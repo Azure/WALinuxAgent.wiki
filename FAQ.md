@@ -3,6 +3,9 @@ List of frequently asked questions:
 <!-- TOC -->
 
 - [What does "goal state agent" mean in "waagent version" output?](#what-does-goal-state-agent-mean-in-waagent---version-output)
+- [How does auto-update work for the Extension Handler?](#how-does-auto-update-work-for-the-extension-handler)
+- [AutoUpdate.Enabled vs AutoUpdate.UpdateToLatestVersion](#autoupdate-enabled-vs-autoupdate-updatetolatestversion)
+- [Can I change the Python version used to start the Agent?](#can-i-change-the-python-version-used-to-start-the-agent)
 
 <!-- /TOC -->
 
@@ -82,7 +85,7 @@ more about keeping your agent up to date.
 [Configuration]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#configuration
 [Update]: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/update-linux-agent
 
-### how auto-update works for Extension Handler?
+### How does auto-update work for the Extension Handler?
 
 The Daemon is tasked with ensuring the continuous operation of the Extension Handler, and Extension Handler initiation depends on the value of AutoUpdate.Enabled.
 
@@ -141,3 +144,11 @@ Stay on latest installed version on the vm (2.10.0.8)
 Roll back to the version (2.2.53)
 
 This distinction allows users to have more control over updates, facilitating choices based on their preferences.
+
+### Can I change the Python version used to start the Agent?
+
+The Agent is preinstalled in most of the images in the Azure Marketplace. The image publishers decide what version of Python and the Agent are installed on each image. 
+
+We do not recommend changing that Python version on production systems and doing so is not officially supported. A particular version of the Agent may be incompatible with a version of Python newer than the version that was pre-installed on the image.
+
+For test systems, you can attempt to copy the azurelinuxagent modules from site packages into the new Python version. Although not officially supported, this approach usually works.
