@@ -149,6 +149,6 @@ This distinction allows users to have more control over updates, facilitating ch
 
 The Agent is preinstalled in most of the images in the Azure Marketplace. The image publishers decide what version of Python and the Agent are installed on each image. 
 
-We do not recommend changing that Python version on production systems and doing so is not officially supported. A particular version of the Agent may be incompatible with a version of Python newer than the version that was pre-installed on the image.
+We do not recommend changing that Python version on production systems and doing so is not officially supported. A particular version of the Agent may be incompatible with a version of Python newer than the version that was pre-installed on the image and as a result, the Agent may not be fully functional.
 
-For test systems, you can attempt to copy the azurelinuxagent modules from site packages into the new Python version. Although not officially supported, this approach usually works.
+For test systems, you can try copying the azurelinuxagent modules from site packages into the new Python version. Although not officially supported, this approach usually works.
