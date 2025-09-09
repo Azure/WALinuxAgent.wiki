@@ -4,7 +4,7 @@ List of frequently asked questions:
 
 - [What does "goal state agent" mean in "waagent version" output?](#what-does-goal-state-agent-mean-in-waagent---version-output)
 - [How does auto-update work for the Extension Handler?](#how-does-auto-update-work-for-the-extension-handler)
-- [AutoUpdate.Enabled vs AutoUpdate.UpdateToLatestVersion](#autoupdate-enabled-vs-autoupdate-updatetolatestversion)
+- [AutoUpdate.Enabled vs AutoUpdate.UpdateToLatestVersion](#autoupdateenabled-vs-autoupdateupdatetolatestversion)
 - [Can I change the Python version used to start the Agent?](#can-i-change-the-python-version-used-to-start-the-agent)
 
 <!-- /TOC -->
